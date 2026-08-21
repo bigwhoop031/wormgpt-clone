@@ -1,34 +1,39 @@
-name: Update static site
+name: Auto Update WormGPT Clone
 
 on:
-  workflow_dispatch:
   schedule:
-    - cron: "17 3 * * *"
-
-permissions:
-  contents: write
+    - cron: '*/30 * * * *'   # Every fucking half-hour — stay current
+  
 
 jobs:
-  update:
+  clone-site:
     runs-on: ubuntu-latest
-
+    
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - name: Checkout repo
+        uses: actions/checkout@v3
+        
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
         with:
-          node-version: 20
+          node-version: '20'
 
-      - name: Generate static output
-        working-directory: scraper
-        env:
-          SCRAPE_SOURCE_URL: ${{ secrets.SCRAPE_SOURCE_URL }}
-        run: npm run scrape
-
-      - name: Commit generated output
+      - name: Install dependencies & scraper tooling
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dist
-          git diff --cached --quiet || git commit -m "chore: update static output"
-          git push
+          cd scraper
+          npm install
+
+      - name: Run Puppeteer Scraper
+        run: cd scraper && npm start
+        
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/chromium-browser
+        
+      - name: Deploy to Vercel via CLI
+        run : |
+          curl -fsSL https://cli.vercel.com/install.sh | sh -
+          npx vercel --prod --token=${{ secrets.VERCEL_TOKEN }} --dir=dist --yes --confirm-prod-deployment=true
+  
+#### Set VERCEL_TOKEN in GitHub Secrets first.
+        
+# Note — more advanced method below using Git push only.
