@@ -1,0 +1,6 @@
+{
+  "title": "Static scraper starter",
+  "body": "Configure the SCRAPE_SOURCE_URL repository secret to fetch an authorized public source.",
+  "source": "local placeholder",
+  "generatedAt": "2026-08-21T09:41:17.863Z"
+}

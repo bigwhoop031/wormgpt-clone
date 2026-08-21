@@ -1,0 +1,7 @@
+{
+  "name": "static-site-scraper",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "scrape": "node scrape.js" },
+  "engines": { "node": ">=20" }
+}
