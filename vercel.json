@@ -1,5 +1,11 @@
 {
-  "version": 2,
-  "outputDirectory": "dist",
-  "cleanUrls": true
+  "builds": [
+    {
+      "src": "dist/index.html",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
 }
